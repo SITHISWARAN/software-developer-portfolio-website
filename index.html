@@ -1702,25 +1702,23 @@
             }
 
             .portrait {
-                height: 50svh;
-                max-height: 520px;
-                aspect-ratio: auto;          /* let the photo set its own width */
-                max-width: 100vw;
+                    height: 60svh;
+                    aspect-ratio: auto;
+                    max-width: 100vw;
             }
             
             .portrait img {
-                height: 100%;
-                width: auto;                 /* keeps the photo's proportions */
-                max-width: 100vw;            /* never wider than the screen */
-                object-fit: contain;
-                object-position: center bottom;
+                    height: 100%;
+                    width: auto;
+                    max-width: 105vw;
+                    object-fit: contain;
+                    object-position: center bottom;
             }
 
             .name {
-                 font-size: min(17vw, 20svh); /* a bit larger so the name spans the width */
-                -webkit-text-stroke: 2px currentColor;  /* thick letters */
-                paint-order: stroke fill;
-                letter-spacing: .01em;
+                    -webkit-text-stroke: 1.5px currentColor;  /* thick letters */
+                    paint-order: stroke fill;
+                    bottom: 2svh;
             }
 
 
@@ -2168,7 +2166,25 @@
             ring.className = 'ring'; hero.appendChild(xr); hero.appendChild(ring);
             var LA = [].slice.call(pg.querySelectorAll('.name b')), LC = [].slice.call(xr.querySelectorAll('.name b')), cx = [], ls = LA.map(function () { return 0 });
             function sz() { w = hero.clientWidth; h = hero.clientHeight; tR = Math.max(110, Math.min(170, w * .12)); if (x === undefined) { x = tx = w * .5; y = ty = h * .5 } var hr = hero.getBoundingClientRect(); cx = LA.map(function (b) { var r = b.getBoundingClientRect(); return r.left - hr.left + r.width / 2 }) }
-            sz(); addEventListener('resize', sz);
+            function fitName() {
+    var names = hero.querySelectorAll('.name');
+    var mobile = innerWidth <= 820;
+    [].forEach.call(names, function (n) {
+        if (!mobile) { n.style.fontSize = ''; return; }
+        var span = n.querySelector('.ln > span');
+        n.style.fontSize = '100px';                      // measure at a known size
+        var natural = span.getBoundingClientRect().width;
+        var size = 100 * (hero.clientWidth * 0.94) / natural;
+        n.style.fontSize = Math.min(size, hero.clientHeight * 0.3) + 'px';
+    });
+    sz();
+}
+fitName();
+addEventListener('resize', fitName);
+if (document.fonts) {
+    document.fonts.ready.then(fitName);                  // re-fit when Anton finishes loading
+    document.fonts.addEventListener('loadingdone', fitName);
+}
             function pos(e) { var r = hero.getBoundingClientRect(); tx = e.clientX - r.left; ty = e.clientY - r.top; lm = performance.now(); if (!RM) { hero.style.setProperty('--px', (tx / w * 2 - 1).toFixed(3)); hero.style.setProperty('--py', (ty / h * 2 - 1).toFixed(3)) } }
             hero.addEventListener('pointermove', function (e) {
                 if (e.pointerType === 'touch' && (!down || touchPointerId !== e.pointerId)) return;
