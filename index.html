@@ -1702,18 +1702,25 @@
             }
 
             .portrait {
-                height: 50svh
+                height: 50svh;
+                max-height: 520px;
+                aspect-ratio: auto;          /* let the photo set its own width */
+                max-width: 100vw;
             }
             
             .portrait img {
-                width: 100%;
                 height: 100%;
+                width: auto;                 /* keeps the photo's proportions */
+                max-width: 100vw;            /* never wider than the screen */
                 object-fit: contain;
                 object-position: center bottom;
             }
 
             .name {
-                -webkit-text-stroke: .65px currentColor;
+                 font-size: min(17vw, 20svh); /* a bit larger so the name spans the width */
+                -webkit-text-stroke: 2px currentColor;  /* thick letters */
+                paint-order: stroke fill;
+                letter-spacing: .01em;
             }
 
 
