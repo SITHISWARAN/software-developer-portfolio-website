@@ -91,7 +91,7 @@ Developer internships, collaborative projects and opportunities to learn by buil
 | :-- | :-- |
 | Portfolio | [Explore my work](https://sithiswaran.github.io/software-developer-portfolio-website/) |
 | GitHub | [@sithiswaran](https://github.com/sithiswaran) |
-| LinkedIn | [Connect with me](https://www.linkedin.com/) |
+| LinkedIn | [Connect with me](https://www.linkedin.com/in/sithiswaran-m-278a6a2a1/) |
 
 ---
 
